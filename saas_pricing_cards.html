@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern SaaS Pricing Cards Component</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                        },
+                        accent: {
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts & Lucide Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .popular-glow {
+            box-shadow: 0 0 35px -5px rgba(14, 165, 233, 0.25);
+        }
+        .popular-glow:hover {
+            box-shadow: 0 0 45px 0px rgba(14, 165, 233, 0.4);
+        }
+    </style>
+</head>
+<body class="min-h-full bg-slate-950 text-slate-100 font-sans antialiased flex flex-col justify-between selection:bg-brand-500 selection:text-white py-16 px-4 sm:px-6 lg:px-8">
+
+    <div class="max-w-7xl mx-auto w-full flex-grow flex flex-col justify-center">
+        
+        <!-- Header Section -->
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-brand-500/10 text-brand-400 border border-brand-500/20 uppercase tracking-widest">
+                Flexible Plans
+            </span>
+            <h1 class="text-4xl sm:text-5xl font-extrabold text-white tracking-tight mt-4 mb-4">
+                Simple, transparent pricing
+            </h1>
+            <p class="text-slate-400 text-base sm:text-lg">
+                Choose the perfect plan for your team. Start free and scale as you grow. No hidden charges.
+            </p>
+
+            <!-- Billing Toggle Control -->
+            <div class="mt-8 inline-flex items-center justify-center p-1 rounded-2xl bg-slate-900 border border-slate-800 shadow-inner">
+                <span id="monthly-label" class="text-sm font-semibold text-white px-4 cursor-pointer">Monthly</span>
+                
+                <button id="billing-toggle" role="switch" aria-checked="false" class="relative w-14 h-8 rounded-full bg-slate-800 p-1 transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-brand-500/50">
+                    <span id="toggle-circle" class="block w-6 h-6 rounded-full bg-gradient-to-tr from-brand-500 to-accent-500 shadow-md transform transition-transform duration-300 translate-x-0"></span>
+                </button>
+
+                <div class="flex items-center space-x-2 px-4">
+                    <span id="yearly-label" class="text-sm font-semibold text-slate-400 cursor-pointer">Yearly</span>
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                        Save 20%
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pricing Cards Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch max-w-7xl mx-auto w-full">
+            
+            <!-- Tier 1: Starter -->
+            <div class="rounded-3xl bg-slate-900/60 border border-slate-800 p-8 flex flex-col justify-between transition-all duration-300 hover:border-slate-700 hover:-translate-y-1">
+                <div>
+                    <h3 class="text-xl font-bold text-white">Starter</h3>
+                    <p class="text-slate-400 text-sm mt-1">Essential tools for individuals and small projects.</p>
+
+                    <!-- Price -->
+                    <div class="my-6">
+                        <span class="text-4xl sm:text-5xl font-extrabold text-white font-mono tracking-tight price-val" data-monthly="19" data-yearly="15">$19</span>
+                        <span class="text-slate-400 text-sm font-medium billing-period">/ month</span>
+                    </div>
+
+                    <!-- CTA -->
+                    <button class="w-full py-3.5 px-6 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm transition-all duration-200 border border-slate-700/80">
+                        Start 14-Day Free Trial
+                    </button>
+
+                    <!-- Feature Checklist -->
+                    <div class="mt-8 space-y-4">
+                        <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">What's included:</p>
+                        <ul class="space-y-3.5 text-sm text-slate-300">
+                            <li class="flex items-center space-x-3">
+                                <i data-lucide="check" class="w-4 h-4 text-brand-400 shrink-0"></i>
+                                <span>Up to 3 Team Members</span>
+                            </li>
+                            <li class="flex items-center space-x-3">
+                                <i data-lucide="check" class="w-4 h-4 text-brand-400 shrink-0"></i>
+                                <span>5 GB Cloud Storage</span>
+                            </li>
+                            <li class="flex items-center space-x-3">
+                                <i data-lucide="check" class="w-4 h-4 text-brand-400 shrink-0"></i>
+                                <span>Standard Analytics Dashboard</span>
+                            </li>
+                            <li class="flex items-center space-x-3">
+                                <i data-lucide="check" class="w-4 h-4 text-brand-400 shrink-0"></i>
+                                <span>Community Support</span>
+                            </li>
+                            <li class="flex items-center space-x-3 text-slate-600 line-through">
+                                <i data-lucide="x" class="w-4 h-4 text-slate-600 shrink-0"></i>
+                                <span>Custom API Integrations</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tier 2: Pro (Popular) -->
+            <div class="relative rounded-3xl bg-slate-900 border-2 border-brand-500 p-8 flex flex-col justify-between transition-all duration-300 popular-glow hover:-translate-y-1">
+                <!-- Popular Badge -->
+                <div class="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-brand-500 to-accent-600 text-white text-xs font-bold tracking-wide shadow-lg uppercase">
+                    Most Popular
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-xl font-bold text-white">Pro</h3>
+                        <i data-lucide="sparkles" class="w-5 h-5 text-brand-400"></i>
+                    </div>
+                    <p class="text-slate-400 text-sm mt-1">Perfect for growing teams requiring scalable infrastructure.</p>
+
+                    <!-- Price -->
+                    <div class="my-6">
+                        <span class="text-4xl sm:text-5xl font-extrabold text-white font-mono tracking-tight price-val" data-monthly="49" data-yearly="39">$49</span>
+                        <span class="text-slate-400 text-sm font-medium billing-period">/ month</span>
+                    </div>
+
+                    <!-- CTA -->
+                    <button class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-brand-500 to-accent-600 hover:from-brand-600 hover:to-accent-700 text-white font-semibold text-sm transition-all duration-200 shadow-lg shadow-brand-500/25 hover:shadow-brand-500/40">
+                        Get Started Now
+                    </button>
+
+                    <!-- Feature Checklist -->
+                    <div class="mt-8 space-y-4">
+                        <p class="text-xs font-semibold text-brand-400 uppercase tracking-wider">Everything in Starter, plus:</p>
+                        <ul class="space-y-3.5 text-sm text-slate-200">
+                            <li class="flex items-center space-x-3">
+                                <i data-lucide="check" class="w-4 h-4 text-brand-400 shrink-0"></i>
+                                <span>Up to 15 Team Members</span>
+                            </li>
+                            <li class="flex items-center space-x-3">
+                                <i data-lucide="check" class="w-4 h-4 text-brand-400 shrink-0"></i>
+                                <span>100 GB Cloud Storage</span>
+                            </li>
+                            <li class="flex items-center space-x-3">
+                                <i data-lucide="check" class="w-4 h-4 text-brand-400 shrink-0"></i>
+                                <span>Advanced AI Analytics &amp; Reports</span>
+                            </li>
+                            <li class="flex items-center space-x-3">
+                                <i data-lucide="check" class="w-4 h-4 text-brand-400 shrink-0"></i>
+                                <span>Custom API Integrations</span>
+                            </li>
+                            <li class="flex items-center space-x-3">
+                                <i data-lucide="check" class="w-4 h-4 text-brand-400 shrink-0"></i>
+                                <span>24/7 Priority Support</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tier 3: Enterprise -->
+            <div class="rounded-3xl bg-slate-900/60 border border-slate-800 p-8 flex flex-col justify-between transition-all duration-300 hover:border-slate-700 hover:-translate-y-1">
+                <div>
+                    <h3 class="text-xl font-bold text-white">Enterprise</h3>
+                    <p class="text-slate-400 text-sm mt-1">Dedicated performance, security, and support for large orgs.</p>
+
+                    <!-- Price -->
+                    <div class="my-6">
+                        <span class="text-4xl sm:text-5xl font-extrabold text-white font-mono tracking-tight price-val" data-monthly="129" data-yearly="99">$129</span>
+                        <span class="text-slate-400 text-sm font-medium billing-period">/ month</span>
+                    </div>
+
+                    <!-- CTA -->
+                    <button class="w-full py-3.5 px-6 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm transition-all duration-200 border border-slate-700/80">
+                        Contact Sales
+                    </button>
+
+                    <!-- Feature Checklist -->
+                    <div class="mt-8 space-y-4">
+                        <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Everything in Pro, plus:</p>
+                        <ul class="space-y-3.5 text-sm text-slate-300">
+                            <li class="flex items-center space-x-3">
+                                <i data-lucide="check" class="w-4 h-4 text-brand-400 shrink-0"></i>
+                                <span>Unlimited Team Members</span>
+                            </li>
+                            <li class="flex items-center space-x-3">
+                                <i data-lucide="check" class="w-4 h-4 text-brand-400 shrink-0"></i>
+                                <span>Unlimited Cloud Storage</span>
+                            </li>
+                            <li class="flex items-center space-x-3">
+                                <i data-lucide="check" class="w-4 h-4 text-brand-400 shrink-0"></i>
+                                <span>Dedicated Success Manager</span>
+                            </li>
+                            <li class="flex items-center space-x-3">
+                                <i data-lucide="check" class="w-4 h-4 text-brand-400 shrink-0"></i>
+                                <span>Custom SLA &amp; Security Audits</span>
+                            </li>
+                            <li class="flex items-center space-x-3">
+                                <i data-lucide="check" class="w-4 h-4 text-brand-400 shrink-0"></i>
+                                <span>SSO &amp; SAML Authentication</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Interactive Script -->
+    <script>
+        lucide.createIcons();
+
+        const toggleBtn = document.getElementById('billing-toggle');
+        const toggleCircle = document.getElementById('toggle-circle');
+        const monthlyLabel = document.getElementById('monthly-label');
+        const yearlyLabel = document.getElementById('yearly-label');
+        const priceVals = document.querySelectorAll('.price-val');
+        const billingPeriods = document.querySelectorAll('.billing-period');
+
+        let isYearly = false;
+
+        function updateBilling() {
+            if (isYearly) {
+                toggleCircle.classList.remove('translate-x-0');
+                toggleCircle.classList.add('translate-x-6');
+                yearlyLabel.classList.remove('text-slate-400');
+                yearlyLabel.classList.add('text-white');
+                monthlyLabel.classList.remove('text-white');
+                monthlyLabel.classList.add('text-slate-400');
+            } else {
+                toggleCircle.classList.remove('translate-x-6');
+                toggleCircle.classList.add('translate-x-0');
+                monthlyLabel.classList.remove('text-slate-400');
+                monthlyLabel.classList.add('text-white');
+                yearlyLabel.classList.remove('text-white');
+                yearlyLabel.classList.add('text-slate-400');
+            }
+
+            priceVals.forEach(el => {
+                const price = isYearly ? el.getAttribute('data-yearly') : el.getAttribute('data-monthly');
+                el.textContent = `$${price}`;
+            });
+
+            billingPeriods.forEach(el => {
+                el.textContent = isYearly ? '/ month (billed yearly)' : '/ month';
+            });
+        }
+
+        toggleBtn.addEventListener('click', () => {
+            isYearly = !isYearly;
+            toggleBtn.setAttribute('aria-checked', isYearly);
+            updateBilling();
+        });
+
+        monthlyLabel.addEventListener('click', () => {
+            isYearly = false;
+            toggleBtn.setAttribute('aria-checked', false);
+            updateBilling();
+        });
+
+        yearlyLabel.addEventListener('click', () => {
+            isYearly = true;
+            toggleBtn.setAttribute('aria-checked', true);
+            updateBilling();
+        });
+    </script>
+</body>
+</html>
